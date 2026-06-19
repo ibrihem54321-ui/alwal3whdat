@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة مراجعة – الوحدات الثلاث الأولى | التربية الإسلامية الثالث الثانوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:       #0b4f45;
+  --teal-lt:    #1a7a6e;
+  --teal-pale:  #e5f5f2;
+  --gold:       #b08a2a;
+  --gold-lt:    #d4ab40;
+  --gold-pale:  #fdf6e3;
+  --wine:       #7b1e1e;
+  --wine-pale:  #fdf0f0;
+  --green:      #1a6b3a;
+  --green-pale: #e8f5ee;
+  --ink:        #1c1c1c;
+  --muted:      #555;
+  --bg:         #f4faf8;
+  --card:       #ffffff;
+  --border:     #cde5e0;
+  --radius:     14px;
+  --shadow:     0 2px 16px rgba(11,79,69,0.10);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--ink); direction: rtl; font-size: 16px; line-height: 1.8; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #062824 0%, var(--teal) 55%, #1a7a6e 100%);
+  color: white; padding: 44px 24px 36px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M26 2L50 26L26 50L2 26Z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E") repeat;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 6px 20px; font-size: 13px; margin-bottom: 16px; }
+.hero h1 { font-family: 'Amiri', serif; font-size: clamp(26px,5vw,44px); font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+.hero h1 span { color: var(--gold-lt); }
+.hero-dua { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 12px 20px; font-size: 14px; max-width: 560px; margin: 16px auto 20px; color: #fdf6e3; font-style: italic; }
+.hero-stats { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-size: 30px; font-weight: 900; color: var(--gold-lt); display: block; }
+.stat-label { font-size: 12px; opacity: .8; }
+
+/* ── NAV ── */
+.tab-nav {
+  display: flex; justify-content: center; gap: 8px; padding: 16px;
+  background: white; border-bottom: 2px solid var(--border);
+  position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 8px 16px; border: 2px solid var(--border); border-radius: 50px;
+  background: white; color: var(--muted); font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all .22s;
+}
+.tab-btn:hover { border-color: var(--teal-lt); color: var(--teal); }
+.tab-btn.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 28px 16px; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── UNIT HEADER ── */
+.unit-header {
+  background: linear-gradient(135deg, var(--teal-lt), var(--teal));
+  color: white; border-radius: var(--radius); padding: 18px 22px;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 14px;
+}
+.unit-icon { width: 52px; height: 52px; background: rgba(255,255,255,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.unit-header h2 { font-size: 20px; font-weight: 700; }
+.unit-header p { font-size: 13px; opacity: .85; margin-top: 3px; }
+
+/* ── QUESTION TYPE BADGE ── */
+.q-type-header {
+  display: flex; align-items: center; gap: 12px; margin: 24px 0 14px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--border);
+}
+.q-type-badge {
+  padding: 5px 16px; border-radius: 50px; font-size: 13px; font-weight: 700;
+}
+.badge-tf    { background: #e8f5ee; color: var(--green); border: 1.5px solid #a8d5b5; }
+.badge-mcq   { background: var(--teal-pale); color: var(--teal); border: 1.5px solid #a0d8d0; }
+.badge-essay { background: var(--gold-pale); color: var(--gold); border: 1.5px solid #f0d080; }
+.q-type-title { font-size: 17px; font-weight: 700; color: var(--teal); }
+.q-count { font-size: 13px; color: var(--muted); margin-right: auto; }
+
+/* ── TRUE/FALSE QUESTIONS ── */
+.tf-question {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 12px; transition: all .2s;
+}
+.tf-question:hover { border-color: var(--teal-lt); }
+.tf-q-text { font-size: 15px; margin-bottom: 12px; font-weight: 600; line-height: 1.7; }
+.tf-q-num { display: inline-block; background: var(--teal); color: white; width: 26px; height: 26px; border-radius: 50%; text-align: center; line-height: 26px; font-size: 13px; font-weight: 700; margin-left: 8px; flex-shrink: 0; }
+.tf-options { display: flex; gap: 10px; margin-bottom: 10px; }
+.tf-btn {
+  flex: 1; padding: 10px; border: 2px solid var(--border); border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 700;
+  background: white; transition: all .2s;
+}
+.tf-btn:hover { transform: translateY(-1px); }
+.tf-btn.true-btn:hover  { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+.tf-btn.false-btn:hover { border-color: var(--wine); background: var(--wine-pale); color: var(--wine); }
+.tf-btn.selected-true  { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+.tf-btn.selected-false { border-color: var(--wine); background: var(--wine-pale); color: var(--wine); }
+.tf-feedback {
+  border-radius: 8px; padding: 10px 14px; font-size: 13.5px; display: none; margin-top: 6px;
+}
+.tf-feedback.show { display: block; }
+.tf-feedback.correct { background: var(--green-pale); color: var(--green); border: 1px solid #a8d5b5; }
+.tf-feedback.wrong   { background: var(--wine-pale); color: var(--wine); border: 1px solid #f5b0b0; }
+
+/* ── MCQ QUESTIONS ── */
+.mcq-question {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 18px; margin-bottom: 14px;
+}
+.mcq-q-text { font-size: 15px; font-weight: 600; margin-bottom: 14px; line-height: 1.7; display: flex; align-items: flex-start; gap: 8px; }
+.mcq-options { display: flex; flex-direction: column; gap: 8px; }
+.mcq-opt {
+  padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px;
+  cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 14px;
+  background: white; text-align: right; transition: all .2s; width: 100%;
+}
+.mcq-opt:hover { border-color: var(--teal-lt); background: var(--teal-pale); }
+.mcq-opt.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); font-weight: 700; }
+.mcq-opt.wrong   { border-color: var(--wine); background: var(--wine-pale); color: var(--wine); }
+.mcq-feedback {
+  border-radius: 8px; padding: 10px 14px; font-size: 13.5px; display: none; margin-top: 8px;
+}
+.mcq-feedback.show { display: block; }
+.mcq-feedback.correct { background: var(--green-pale); color: var(--green); border: 1px solid #a8d5b5; }
+.mcq-feedback.wrong   { background: var(--wine-pale); color: var(--wine); border: 1px solid #f5b0b0; }
+
+/* ── ESSAY QUESTIONS ── */
+.essay-q {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-bottom: 16px;
+}
+.essay-q-text { font-size: 15px; font-weight: 700; color: var(--teal); margin-bottom: 10px; display: flex; gap: 8px; }
+.essay-hint-btn {
+  padding: 8px 16px; border: 2px solid var(--teal-lt); border-radius: 8px;
+  background: white; color: var(--teal); font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; margin-top: 10px;
+}
+.essay-hint-btn:hover { background: var(--teal-pale); }
+.essay-answer {
+  background: var(--gold-pale); border: 1px solid #e8c96a; border-radius: 10px;
+  padding: 14px 16px; margin-top: 12px; font-size: 14px; line-height: 1.9;
+  display: none;
+}
+.essay-answer.show { display: block; }
+.essay-answer h4 { color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.essay-answer ul { padding-right: 18px; }
+.essay-answer ul li { margin-bottom: 6px; }
+
+/* ── SCORE BOX ── */
+.score-section {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; margin-top: 24px; text-align: center;
+}
+.score-section h3 { font-size: 18px; color: var(--teal); margin-bottom: 16px; }
+.score-display { font-size: 52px; font-weight: 900; color: var(--teal); }
+.score-display span { font-size: 24px; color: var(--muted); }
+.score-bar { height: 12px; background: var(--border); border-radius: 50px; margin: 14px 0; overflow: hidden; }
+.score-fill { height: 100%; background: linear-gradient(90deg, var(--teal-lt), var(--gold)); border-radius: 50px; transition: width 1s ease; }
+.score-msg { font-size: 15px; color: var(--muted); }
+.calc-btn {
+  display: inline-block; padding: 12px 28px; background: var(--teal); color: white;
+  border: none; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 15px;
+  font-weight: 700; cursor: pointer; margin-top: 16px; transition: background .2s;
+}
+.calc-btn:hover { background: var(--teal-lt); }
+.reset-btn {
+  display: inline-block; padding: 12px 28px; background: white; color: var(--teal);
+  border: 2px solid var(--teal); border-radius: 10px; font-family: 'Cairo', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; margin-right: 8px;
+  transition: all .2s;
+}
+.reset-btn:hover { background: var(--teal-pale); }
+
+/* ── VERSE BOX ── */
+.verse-box {
+  background: var(--gold-pale); border: 1px solid #e8c96a; border-radius: 10px;
+  padding: 14px 18px; margin: 10px 0; text-align: center;
+}
+.verse-text { font-family: 'Amiri', serif; font-size: 17px; line-height: 2.1; }
+.verse-ref { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 4px; }
+
+/* ── PROGRESS ── */
+.progress-bar-outer { height: 6px; background: var(--border); border-radius: 50px; margin-bottom: 20px; overflow: hidden; }
+.progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--teal-lt), var(--gold)); transition: width .5s; }
+
+@media(max-width:600px) {
+  .tf-options { flex-direction: column; }
+  .hero-stats { gap: 20px; }
+  .tab-btn { font-size: 12px; padding: 7px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📚 التربية الإسلامية · الصف الثالث الثانوي 2026</div>
+    <h1>مراجعة شاملة<br><span>الوحدات الثلاث الأولى</span></h1>
+    <div class="hero-dua">🤍 اللهم اجعل هذا العمل في ميزان حسنات والدي محمد مجدي</div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">40</span><span class="stat-label">سؤال صح وغلط</span></div>
+      <div class="stat"><span class="stat-num">40</span><span class="stat-label">سؤال اختياري</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">سؤال مقالي</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('u1tf',this)">✅ صح/غلط – و١</button>
+  <button class="tab-btn" onclick="showTab('u2tf',this)">✅ صح/غلط – و٢</button>
+  <button class="tab-btn" onclick="showTab('u3tf',this)">✅ صح/غلط – و٣</button>
+  <button class="tab-btn" onclick="showTab('u1mcq',this)">🔘 اختياري – و١</button>
+  <button class="tab-btn" onclick="showTab('u2mcq',this)">🔘 اختياري – و٢</button>
+  <button class="tab-btn" onclick="showTab('u3mcq',this)">🔘 اختياري – و٣</button>
+  <button class="tab-btn" onclick="showTab('essay',this)">📝 مقالي</button>
+  <button class="tab-btn" onclick="showTab('score',this)">🏆 نتيجتي</button>
+</nav>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 1 – TRUE/FALSE
+════════════════════════════════════════════════ -->
+<section id="u1tf" class="section active">
+  <div class="unit-header">
+    <div class="unit-icon">📖</div>
+    <div>
+      <h2>الوحدة الأولى – دروس وعِبَر</h2>
+      <p>وصايا لقمان · الدعوة إلى الله · دروس من غزوات الرسول ﷺ</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-tf">صح ✓ / غلط ✗</span>
+    <span class="q-type-title">أسئلة الصواب والخطأ مع التعليل</span>
+    <span class="q-count">14 سؤال</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="tf-question" id="tf-u1-1">
+    <div class="tf-q-text"><span class="tf-q-num">1</span> سورة لقمان سورة مدنية نزلت في المدينة المنورة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-1',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-1',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="tf-question" id="tf-u1-2">
+    <div class="tf-q-text"><span class="tf-q-num">2</span> وصف الله سورة لقمان بأنها أُنزلت وفُرضت وأحكمت آياتها.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-2',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-2',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="tf-question" id="tf-u1-3">
+    <div class="tf-q-text"><span class="tf-q-num">3</span> «لهو الحديث» في سورة لقمان يقصد به الغناء الذي يُلهي عن طاعة الله فقط دون غيره.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-3',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-3',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="tf-question" id="tf-u1-4">
+    <div class="tf-q-text"><span class="tf-q-num">4</span> أوصى لقمان ابنه ألا يُشرك بالله لأن الشرك ظلم عظيم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-4',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-4',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="tf-question" id="tf-u1-5">
+    <div class="tf-q-text"><span class="tf-q-num">5</span> يجوز طاعة الوالدين إذا أمرا بالشرك لأن برهما فريضة واجبة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-5',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-5',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="tf-question" id="tf-u1-6">
+    <div class="tf-q-text"><span class="tf-q-num">6</span> تُشير آية ﴿إن تك مثقال حبة من خردل﴾ إلى أن الله عليم بأصغر الأعمال ومجازٍ عليها.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-6',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-6',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="tf-question" id="tf-u1-7">
+    <div class="tf-q-text"><span class="tf-q-num">7</span> الدعوة إلى الله واجب على العلماء والفقهاء فقط دون عامة المسلمين.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-7',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-7',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="tf-question" id="tf-u1-8">
+    <div class="tf-q-text"><span class="tf-q-num">8</span> من مراتب إنكار المنكر: اليد ثم اللسان ثم القلب، والأخيرة أضعف الإيمان.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-8',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-8',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="tf-question" id="tf-u1-9">
+    <div class="tf-q-text"><span class="tf-q-num">9</span> يحق لأي فرد تغيير المنكر باليد متى شاء بدون قيود أو ضوابط.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-9',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-9',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="tf-question" id="tf-u1-10">
+    <div class="tf-q-text"><span class="tf-q-num">10</span> غزوة أُحُد انتهت بهزيمة المسلمين بسبب ترك الرماة لمواقعهم طمعاً في الغنائم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-10',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-10',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="tf-question" id="tf-u1-11">
+    <div class="tf-q-text"><span class="tf-q-num">11</span> في غزوة حنين كان عدد المسلمين اثني عشر ألف مقاتل وهُزموا في البداية لاعتمادهم على كثرتهم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-11',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-11',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-11"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="tf-question" id="tf-u1-12">
+    <div class="tf-q-text"><span class="tf-q-num">12</span> سُميت غزوة تبوك بـ«غزوة العسرة» لشدة الظروف من حر وقلة ماء وزاد وبُعد مسافة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-12',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-12',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-12"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="tf-question" id="tf-u1-13">
+    <div class="tf-q-text"><span class="tf-q-num">13</span> الغزوة هي الحرب التي يرسل فيها النبي ﷺ جيشاً دون أن يقوده بنفسه.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-13',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-13',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-13"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="tf-question" id="tf-u1-14">
+    <div class="tf-q-text"><span class="tf-q-num">14</span> مارس النبي ﷺ الشورى في غزوة تبوك فقبِل مشورة أبي بكر وعمر في قرارات مهمة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u1-14',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u1-14',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u1-14"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 2 – TRUE/FALSE
+════════════════════════════════════════════════ -->
+<section id="u2tf" class="section">
+  <div class="unit-header">
+    <div class="unit-icon">🌿</div>
+    <div>
+      <h2>الوحدة الثانية – الإسلام والتنوع</h2>
+      <p>السنن الكونية · فضل الصلاة · الملائكة وجوهر الإيمان</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-tf">صح ✓ / غلط ✗</span>
+    <span class="q-type-title">أسئلة الصواب والخطأ مع التعليل</span>
+    <span class="q-count">13 سؤال</span>
+  </div>
+
+  <div class="tf-question" id="tf-u2-1">
+    <div class="tf-q-text"><span class="tf-q-num">1</span> السنن الكونية قوانين ثابتة وضعها الله لا تتبدل ولا تتغير بمرور الزمن.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-1',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-1',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-1"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-2">
+    <div class="tf-q-text"><span class="tf-q-num">2</span> من السنن الكونية أن النصر مضمون للمسلمين دائماً بغض النظر عن إيمانهم واستعدادهم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-2',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-2',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-2"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-3">
+    <div class="tf-q-text"><span class="tf-q-num">3</span> من السنن الكونية أن الظلم يؤدي إلى الهلاك وزوال الأمم مهما بلغت قوتها.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-3',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-3',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-3"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-4">
+    <div class="tf-q-text"><span class="tf-q-num">4</span> الصلاة تنهى عن الفحشاء والمنكر وهذا من أعظم آثارها الروحية والاجتماعية.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-4',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-4',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-4"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-5">
+    <div class="tf-q-text"><span class="tf-q-num">5</span> الملائكة خُلقوا من نار كما خُلق إبليس من نار.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-5',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-5',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-5"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-6">
+    <div class="tf-q-text"><span class="tf-q-num">6</span> الملائكة لا يعصون الله ما أمرهم ويفعلون ما يُؤمرون.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-6',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-6',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-6"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-7">
+    <div class="tf-q-text"><span class="tf-q-num">7</span> الإيمان بالملائكة ركن من أركان الإيمان الستة في الإسلام.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-7',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-7',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-7"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-8">
+    <div class="tf-q-text"><span class="tf-q-num">8</span> جوهر الإيمان هو التصديق القلبي فقط دون الحاجة إلى الأعمال الصالحة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-8',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-8',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-8"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-9">
+    <div class="tf-q-text"><span class="tf-q-num">9</span> الإيمان يزيد بالطاعة وينقص بالمعصية.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-9',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-9',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-9"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-10">
+    <div class="tf-q-text"><span class="tf-q-num">10</span> التنوع البشري في الألوان والألسنة آية من آيات الله الكونية الدالة على قدرته.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-10',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-10',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-10"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-11">
+    <div class="tf-q-text"><span class="tf-q-num">11</span> الصلاة تُقبل من المسلم حتى لو لم يُحضِر قلبه فيها لمجرد أنه أدى حركاتها الظاهرة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-11',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-11',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-11"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-12">
+    <div class="tf-q-text"><span class="tf-q-num">12</span> الإسلام يرفض التمييز بين الناس على أساس اللون أو الجنس أو القومية.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-12',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-12',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-12"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u2-13">
+    <div class="tf-q-text"><span class="tf-q-num">13</span> إبليس من الجن وليس من الملائكة، وهذا هو سبب عصيانه لأمر الله بالسجود لآدم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u2-13',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u2-13',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u2-13"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 3 – TRUE/FALSE
+════════════════════════════════════════════════ -->
+<section id="u3tf" class="section">
+  <div class="unit-header">
+    <div class="unit-icon">🕊️</div>
+    <div>
+      <h2>الوحدة الثالثة – التسامح في الإسلام</h2>
+      <p>جزاء الابتلاء · الإسلام وقبول الآخر · شخصية الإمام البخاري</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-tf">صح ✓ / غلط ✗</span>
+    <span class="q-type-title">أسئلة الصواب والخطأ مع التعليل</span>
+    <span class="q-count">13 سؤال</span>
+  </div>
+
+  <div class="tf-question" id="tf-u3-1">
+    <div class="tf-q-text"><span class="tf-q-num">1</span> الابتلاء في الإسلام عقوبة من الله للمؤمنين على ذنوبهم فقط.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-1',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-1',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-1"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-2">
+    <div class="tf-q-text"><span class="tf-q-num">2</span> الصبر على الابتلاء يُكفِّر الذنوب ويرفع الدرجات عند الله.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-2',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-2',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-2"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-3">
+    <div class="tf-q-text"><span class="tf-q-num">3</span> التسامح في الإسلام يعني قبول كل ما يفعله الآخر حتى لو كان باطلاً.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-3',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-3',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-3"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-4">
+    <div class="tf-q-text"><span class="tf-q-num">4</span> أجاز الإسلام للمسلم أن يبر والديه غير المسلمين ويحسن معاملتهم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-4',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-4',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-4"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-5">
+    <div class="tf-q-text"><span class="tf-q-num">5</span> الإمام البخاري وُلد في بغداد عاصمة الخلافة العباسية.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-5',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-5',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-5"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-6">
+    <div class="tf-q-text"><span class="tf-q-num">6</span> كتاب «الجامع الصحيح» للإمام البخاري يُعد أصح كتاب بعد القرآن الكريم.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-6',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-6',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-6"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-7">
+    <div class="tf-q-text"><span class="tf-q-num">7</span> استغرق الإمام البخاري في تأليف صحيحه ستة عشر عاماً.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-7',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-7',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-7"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-8">
+    <div class="tf-q-text"><span class="tf-q-num">8</span> اشترط الإمام البخاري في قبول الراوي أن يثبت لقاؤه بشيخه فعلاً لا مجرد المعاصرة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-8',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-8',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-8"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-9">
+    <div class="tf-q-text"><span class="tf-q-num">9</span> يجوز للمسلم إكراه غير المسلم على اعتناق الإسلام إذا أُقيمت عليه الحجة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-9',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-9',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-9"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-10">
+    <div class="tf-q-text"><span class="tf-q-num">10</span> ضمن الإسلام لغير المسلمين في دولة الإسلام حق العبادة وحماية دور العبادة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-10',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-10',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-10"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-11">
+    <div class="tf-q-text"><span class="tf-q-num">11</span> أعظم جزاء للمبتلى الصابر هو الأجر بغير حساب.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-11',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-11',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-11"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-12">
+    <div class="tf-q-text"><span class="tf-q-num">12</span> فقد الإمام البخاري بصره في صغره فدعا الله فرده إليه.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-12',true)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-12',false)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-12"></div>
+  </div>
+
+  <div class="tf-question" id="tf-u3-13">
+    <div class="tf-q-text"><span class="tf-q-num">13</span> الابتلاء بالنعمة لا يكون اختباراً من الله بل هو مجرد فضل ومنة.</div>
+    <div class="tf-options">
+      <button class="tf-btn true-btn" onclick="tfAnswer(this,'tf-u3-13',false)">✓ صح</button>
+      <button class="tf-btn false-btn" onclick="tfAnswer(this,'tf-u3-13',true)">✗ غلط</button>
+    </div>
+    <div class="tf-feedback" id="fb-tf-u3-13"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 1 – MCQ
+════════════════════════════════════════════════ -->
+<section id="u1mcq" class="section">
+  <div class="unit-header">
+    <div class="unit-icon">📖</div>
+    <div>
+      <h2>الوحدة الأولى – اختياري</h2>
+      <p>وصايا لقمان · الدعوة إلى الله · غزوات الرسول ﷺ</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-mcq">اختر الإجابة الصحيحة</span>
+    <span class="q-type-title">أسئلة الاختيار من متعدد</span>
+    <span class="q-count">13 سؤال</span>
+  </div>
+
+  <!-- MCQ 1 -->
+  <div class="mcq-question" id="mcq-u1-1">
+    <div class="mcq-q-text"><span class="tf-q-num">1</span> سورة لقمان سورة ............. نزلت في مكة المكرمة غير آيتين.</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-1',false)">أ. مدنية</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-1',true)">ب. مكية</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-1',false)">ج. مكية ومدنية بالتساوي</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-1',false)">د. ليست مكية ولا مدنية</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-1"></div>
+  </div>
+
+  <!-- MCQ 2 -->
+  <div class="mcq-question" id="mcq-u1-2">
+    <div class="mcq-q-text"><span class="tf-q-num">2</span> أول وصية أوصى بها لقمان ابنه هي:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-2',false)">أ. إقامة الصلاة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-2',false)">ب. بر الوالدين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-2',true)">ج. عدم الشرك بالله</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-2',false)">د. الأمر بالمعروف والنهي عن المنكر</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-2"></div>
+  </div>
+
+  <!-- MCQ 3 -->
+  <div class="mcq-question" id="mcq-u1-3">
+    <div class="mcq-q-text"><span class="tf-q-num">3</span> ﴿وَٱغۡضُضۡ مِن صَوۡتِكَ﴾ – يُشير هذا إلى وصية لقمان بـ:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-3',false)">أ. الصمت التام في المجالس</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-3',true)">ب. الاعتدال في الصوت وعدم رفعه بلا داعٍ</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-3',false)">ج. النهي عن التحدث مع الناس</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-3',false)">د. الإكثار من الكلام في العلم</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-3"></div>
+  </div>
+
+  <!-- MCQ 4 -->
+  <div class="mcq-question" id="mcq-u1-4">
+    <div class="mcq-q-text"><span class="tf-q-num">4</span> «أنكر الأصوات» المذكور في سورة لقمان هو صوت:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-4',false)">أ. الأسد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-4',true)">ب. الحمير</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-4',false)">ج. الكلاب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-4',false)">د. الثيران</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-4"></div>
+  </div>
+
+  <!-- MCQ 5 -->
+  <div class="mcq-question" id="mcq-u1-5">
+    <div class="mcq-q-text"><span class="tf-q-num">5</span> المرتبة الأعلى في إنكار المنكر هي:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-5',false)">أ. الإنكار بالقلب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-5',false)">ب. الإنكار باللسان</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-5',true)">ج. التغيير باليد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-5',false)">د. الدعاء بتغيير المنكر</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-5"></div>
+  </div>
+
+  <!-- MCQ 6 -->
+  <div class="mcq-question" id="mcq-u1-6">
+    <div class="mcq-q-text"><span class="tf-q-num">6</span> الحرب التي يُرسلها النبي ﷺ دون أن يقودها بنفسه تُسمى:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-6',false)">أ. الغزوة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-6',true)">ب. السرية</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-6',false)">ج. المعركة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-6',false)">د. الفتح</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-6"></div>
+  </div>
+
+  <!-- MCQ 7 -->
+  <div class="mcq-question" id="mcq-u1-7">
+    <div class="mcq-q-text"><span class="tf-q-num">7</span> السبب الرئيسي لهزيمة المسلمين في غزوة أُحُد هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-7',false)">أ. قلة عدد المسلمين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-7',true)">ب. مخالفة الرماة لأوامر النبي ﷺ وتركهم مواقعهم</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-7',false)">ج. خيانة المنافقين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-7',false)">د. ضعف سلاح المسلمين</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-7"></div>
+  </div>
+
+  <!-- MCQ 8 -->
+  <div class="mcq-question" id="mcq-u1-8">
+    <div class="mcq-q-text"><span class="tf-q-num">8</span> كان عدد المسلمين في غزوة حنين:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-8',false)">أ. ثلاثة آلاف</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-8',false)">ب. سبعة آلاف</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-8',true)">ج. اثنا عشر ألفاً</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-8',false)">د. ثلاثون ألفاً</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-8"></div>
+  </div>
+
+  <!-- MCQ 9 -->
+  <div class="mcq-question" id="mcq-u1-9">
+    <div class="mcq-q-text"><span class="tf-q-num">9</span> كان عدد جيش المسلمين في غزوة تبوك:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-9',false)">أ. عشرة آلاف</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-9',false)">ب. عشرون ألفاً</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-9',true)">ج. ثلاثون ألفاً</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-9',false)">د. خمسون ألفاً</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-9"></div>
+  </div>
+
+  <!-- MCQ 10 -->
+  <div class="mcq-question" id="mcq-u1-10">
+    <div class="mcq-q-text"><span class="tf-q-num">10</span> غزوة تبوك وقعت في السنة ........... من الهجرة.</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-10',false)">أ. السادسة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-10',false)">ب. السابعة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-10',false)">ج. الثامنة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-10',true)">د. التاسعة</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-10"></div>
+  </div>
+
+  <!-- MCQ 11 -->
+  <div class="mcq-question" id="mcq-u1-11">
+    <div class="mcq-q-text"><span class="tf-q-num">11</span> درس «العبرة ليست بالكثرة» مُستفاد بشكل أساسي من غزوة:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-11',false)">أ. أُحُد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-11',true)">ب. حنين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-11',false)">ج. تبوك</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-11',false)">د. بدر</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-11"></div>
+  </div>
+
+  <!-- MCQ 12 -->
+  <div class="mcq-question" id="mcq-u1-12">
+    <div class="mcq-q-text"><span class="tf-q-num">12</span> أحق الناس بحسن الصحابة بعد الأم ثلاث مرات هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-12',true)">أ. الأب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-12',false)">ب. الأخ الأكبر</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-12',false)">ج. العم</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-12',false)">د. الجد</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-12"></div>
+  </div>
+
+  <!-- MCQ 13 -->
+  <div class="mcq-question" id="mcq-u1-13">
+    <div class="mcq-q-text"><span class="tf-q-num">13</span> الدرس المستفاد من غزوة تبوك فيما يتعلق بالشورى هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-13',false)">أ. الشورى تُعطَّل في وقت الحرب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-13',true)">ب. الشورى مبدأ أصيل يمارسه القائد حتى في أشد الظروف</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-13',false)">ج. الشورى حق خاص بالصحابة الكبار فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u1-13',false)">د. قرار الحرب يعود للجنود لا للقائد</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u1-13"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 2 – MCQ
+════════════════════════════════════════════════ -->
+<section id="u2mcq" class="section">
+  <div class="unit-header">
+    <div class="unit-icon">🌿</div>
+    <div>
+      <h2>الوحدة الثانية – اختياري</h2>
+      <p>السنن الكونية · فضل الصلاة · الملائكة وجوهر الإيمان</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-mcq">اختر الإجابة الصحيحة</span>
+    <span class="q-type-title">أسئلة الاختيار من متعدد</span>
+    <span class="q-count">14 سؤال</span>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-1">
+    <div class="mcq-q-text"><span class="tf-q-num">1</span> السنة الكونية الدالة على أن الظلم يؤدي إلى الهلاك تُسمى:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-1',false)">أ. سنة التداول</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-1',true)">ب. سنة الاستبدال</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-1',false)">ج. سنة الابتلاء</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-1',false)">د. سنة التمحيص</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-1"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-2">
+    <div class="mcq-q-text"><span class="tf-q-num">2</span> خُلق الملائكة من:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-2',false)">أ. نار</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-2',false)">ب. طين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-2',true)">ج. نور</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-2',false)">د. هواء</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-2"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-3">
+    <div class="mcq-q-text"><span class="tf-q-num">3</span> الملَك الموكَّل بالوحي هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-3',false)">أ. ميكائيل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-3',true)">ب. جبريل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-3',false)">ج. إسرافيل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-3',false)">د. عزرائيل</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-3"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-4">
+    <div class="mcq-q-text"><span class="tf-q-num">4</span> الآية الكريمة التي تنهى الصلاة عن الفحشاء والمنكر هي:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-4',false)">أ. ﴿وأقيموا الصلاة وآتوا الزكاة﴾</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-4',true)">ب. ﴿إن الصلاة تنهى عن الفحشاء والمنكر﴾</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-4',false)">ج. ﴿إن الصلاة كانت على المؤمنين كتاباً موقوتاً﴾</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-4',false)">د. ﴿حافظوا على الصلوات والصلاة الوسطى﴾</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-4"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-5">
+    <div class="mcq-q-text"><span class="tf-q-num">5</span> أركان الإيمان الستة تشمل الإيمان بالله والملائكة والكتب والرسل واليوم الآخر و:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-5',false)">أ. الإيمان بالجنة والنار</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-5',true)">ب. القدر خيره وشره</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-5',false)">ج. الإيمان بالصراط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-5',false)">د. الإيمان بالحوض</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-5"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-6">
+    <div class="mcq-q-text"><span class="tf-q-num">6</span> من السنن الكونية التي تُؤكد أن الله ينصر المؤمنين المستعدين:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-6',true)">أ. سنة النصر المرتبط بالأسباب والإعداد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-6',false)">ب. النصر معجزة مستقلة عن أي أسباب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-6',false)">ج. الكثرة العددية وحدها ضمان النصر</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-6',false)">د. النصر دائماً للأقوى عسكرياً</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-6"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-7">
+    <div class="mcq-q-text"><span class="tf-q-num">7</span> جوهر الإيمان يقوم على ثلاثة أركان هي:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-7',true)">أ. تصديق بالقلب + إقرار باللسان + عمل بالجوارح</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-7',false)">ب. الصلاة والصيام والزكاة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-7',false)">ج. تصديق القلب فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-7',false)">د. النطق بالشهادتين وحده كافٍ</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-7"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-8">
+    <div class="mcq-q-text"><span class="tf-q-num">8</span> من وظائف ملَك ميكائيل عليه السلام:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-8',false)">أ. تبليغ الوحي للأنبياء</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-8',false)">ب. قبض الأرواح</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-8',true)">ج. المطر والأرزاق</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-8',false)">د. النفخ في الصور</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-8"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-9">
+    <div class="mcq-q-text"><span class="tf-q-num">9</span> التنوع في الألوان والألسنة من حيث الإسلام هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-9',false)">أ. مشكلة تؤدي للتفرقة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-9',true)">ب. آية من آيات الله الكونية الدالة على قدرته</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-9',false)">ج. نتيجة لاختلاف البيئات فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-9',false)">د. دليل على تفوق بعض الأجناس</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-9"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-10">
+    <div class="mcq-q-text"><span class="tf-q-num">10</span> فضل الصلاة على سائر العبادات يشمل أنها:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-10',false)">أ. تُغني عن الزكاة والصيام</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-10',true)">ب. عماد الدين وأول ما يُحاسَب عليه العبد يوم القيامة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-10',false)">ج. فرضت في السنة الأولى من الهجرة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-10',false)">د. تُقبَل حتى بدون طهارة في حالة الضرورة</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-10"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-11">
+    <div class="mcq-q-text"><span class="tf-q-num">11</span> من السنن الكونية التي تُشير إلى أن الله يُمهل ولا يُهمل:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-11',true)">أ. سنة الإمهال والأخذ</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-11',false)">ب. سنة التكرار</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-11',false)">ج. سنة الجزاء الفوري</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-11',false)">د. سنة الغفران المطلق</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-11"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-12">
+    <div class="mcq-q-text"><span class="tf-q-num">12</span> ملَك النفخ في الصور يوم القيامة هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-12',false)">أ. جبريل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-12',false)">ب. ميكائيل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-12',true)">ج. إسرافيل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-12',false)">د. مالك</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-12"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-13">
+    <div class="mcq-q-text"><span class="tf-q-num">13</span> فُرضت الصلاة على المسلمين في:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-13',false)">أ. غزوة بدر</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-13',false)">ب. الهجرة إلى المدينة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-13',true)">ج. ليلة الإسراء والمعراج</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-13',false)">د. فتح مكة</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-13"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u2-14">
+    <div class="mcq-q-text"><span class="tf-q-num">14</span> الملَك الموكَّل بقبض الأرواح هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-14',false)">أ. جبريل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-14',false)">ب. إسرافيل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-14',true)">ج. ملَك الموت (عزرائيل)</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u2-14',false)">د. مالك خازن النار</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u2-14"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     UNIT 3 – MCQ
+════════════════════════════════════════════════ -->
+<section id="u3mcq" class="section">
+  <div class="unit-header">
+    <div class="unit-icon">🕊️</div>
+    <div>
+      <h2>الوحدة الثالثة – اختياري</h2>
+      <p>جزاء الابتلاء · الإسلام وقبول الآخر · الإمام البخاري</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-mcq">اختر الإجابة الصحيحة</span>
+    <span class="q-type-title">أسئلة الاختيار من متعدد</span>
+    <span class="q-count">13 سؤال</span>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-1">
+    <div class="mcq-q-text"><span class="tf-q-num">1</span> الابتلاء في الإسلام يكون بـ:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-1',false)">أ. الشر والمصائب فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-1',false)">ب. الخير والنعمة فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-1',true)">ج. الخير والشر كليهما</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-1',false)">د. العقوبة الإلهية فقط</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-1"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-2">
+    <div class="mcq-q-text"><span class="tf-q-num">2</span> أعظم جزاء للصابر على الابتلاء هو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-2',false)">أ. الجنة بدرجاتها</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-2',true)">ب. الأجر بغير حساب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-2',false)">ج. غفران الذنوب فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-2',false)">د. رفع الدرجات فقط</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-2"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-3">
+    <div class="mcq-q-text"><span class="tf-q-num">3</span> وُلد الإمام البخاري في مدينة:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-3',false)">أ. بغداد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-3',false)">ب. سمرقند</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-3',true)">ج. بخارى</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-3',false)">د. نيسابور</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-3"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-4">
+    <div class="mcq-q-text"><span class="tf-q-num">4</span> كم استغرق الإمام البخاري في تأليف صحيحه؟</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-4',false)">أ. ستة أشهر</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-4',false)">ب. ست سنوات</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-4',true)">ج. ستة عشر عاماً</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-4',false)">د. ستة وعشرين عاماً</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-4"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-5">
+    <div class="mcq-q-text"><span class="tf-q-num">5</span> اشترط الإمام البخاري في قبول الراوي أن:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-5',false)">أ. يكون من العرب</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-5',true)">ب. يثبت لقاؤه بشيخه فعلاً لا مجرد المعاصرة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-5',false)">ج. يحفظ ألف حديث على الأقل</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-5',false)">د. يكون من أهل الحديث المشهورين</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-5"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-6">
+    <div class="mcq-q-text"><span class="tf-q-num">6</span> التسامح في الإسلام تجاه غير المسلمين يعني:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-6',false)">أ. قبول معتقداتهم الباطلة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-6',true)">ب. حسن التعامل معهم وصون حقوقهم مع الثبات على الحق</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-6',false)">ج. السماح بممارسة الشعائر داخل المساجد</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-6',false)">د. الانسحاب من الحياة العامة تجنباً للاحتكاك</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-6"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-7">
+    <div class="mcq-q-text"><span class="tf-q-num">7</span> حادثة فقدان الإمام البخاري لبصره وعودته تُعد دليلاً على:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-7',false)">أ. قوته الجسدية الخارقة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-7',true)">ب. إيمانه العميق وتوكله على الله في مواجهة الابتلاء</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-7',false)">ج. معجزة خاصة منحها الله للمحدثين فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-7',false)">د. أن حفظ الحديث يشفي من الأمراض</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-7"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-8">
+    <div class="mcq-q-text"><span class="tf-q-num">8</span> الآية ﴿إنما يُوفَّى الصابرون أجرهم بغير حساب﴾ في سورة:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-8',false)">أ. البقرة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-8',false)">ب. آل عمران</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-8',true)">ج. الزمر</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-8',false)">د. التوبة</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-8"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-9">
+    <div class="mcq-q-text"><span class="tf-q-num">9</span> ضمان الإسلام لغير المسلمين في دولة الإسلام يشمل:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-9',false)">أ. الحرية الدينية فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-9',false)">ب. حماية أرواحهم فقط</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-9',true)">ج. الحرية الدينية والحقوق المدنية وحماية دور العبادة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-9',false)">د. الحرية في كل شيء بلا قيود</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-9"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-10">
+    <div class="mcq-q-text"><span class="tf-q-num">10</span> من أبرز ما يُميز منهج الإمام البخاري في الصحيح:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-10',false)">أ. قبول كل رواية مشهورة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-10',true)">ب. اشتراط ثبوت اللقاء الفعلي بين الراوي وشيخه</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-10',false)">ج. الاقتصار على رواية الصحابة دون التابعين</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-10',false)">د. قبول أي حديث يرويه ثقة واحد</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-10"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-11">
+    <div class="mcq-q-text"><span class="tf-q-num">11</span> «لا إكراه في الدين» – هذه الآية تدل على:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-11',false)">أ. أن الجهاد لا يجوز في الإسلام</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-11',true)">ب. أن الإسلام لا يُجبر أحداً على الدخول فيه</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-11',false)">ج. أن العبادة اختيارية وليست واجبة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-11',false)">د. أن الردة لا عقوبة عليها</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-11"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-12">
+    <div class="mcq-q-text"><span class="tf-q-num">12</span> أحاديث صحيح البخاري بعد حذف المكررات تبلغ نحو:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-12',false)">أ. ثلاثة آلاف حديث</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-12',true)">ب. أربعة آلاف حديث</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-12',false)">ج. سبعة آلاف حديث</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-12',false)">د. عشرة آلاف حديث</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-12"></div>
+  </div>
+
+  <div class="mcq-question" id="mcq-u3-13">
+    <div class="mcq-q-text"><span class="tf-q-num">13</span> الحكمة من الابتلاء بالنعمة هي:</div>
+    <div class="mcq-options">
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-13',false)">أ. إغراء الإنسان بالدنيا ونسيان الآخرة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-13',true)">ب. اختبار الشكر لله وحسن التصرف في النعمة</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-13',false)">ج. إثبات أن الله يحب الأغنياء</button>
+      <button class="mcq-opt" onclick="mcqAnswer(this,'mcq-u3-13',false)">د. ليس للابتلاء بالنعمة حكمة</button>
+    </div>
+    <div class="mcq-feedback" id="fb-mcq-u3-13"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     ESSAY QUESTIONS
+════════════════════════════════════════════════ -->
+<section id="essay" class="section">
+  <div class="unit-header" style="background: linear-gradient(135deg, #7a5a10, var(--gold));">
+    <div class="unit-icon">📝</div>
+    <div>
+      <h2>الأسئلة المقالية – الوحدات الثلاث</h2>
+      <p>اضغط «عرض الإجابة» بعد كتابة إجابتك للمراجعة</p>
+    </div>
+  </div>
+
+  <div class="q-type-header">
+    <span class="q-type-badge badge-essay">مقالي</span>
+    <span class="q-type-title">أسئلة تحليلية وتطبيقية</span>
+    <span class="q-count">12 سؤال</span>
+  </div>
+
+  <!-- Essay 1 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">1</span> اذكر أربعاً من وصايا لقمان لابنه مع ذكر الآية الدالة على إحداها.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>عدم الشرك بالله:</strong> ﴿يَٰبُنَيَّ لَا تُشۡرِكۡ بِٱللَّهِۖ إِنَّ ٱلشِّرۡكَ لَظُلۡمٌ عَظِيمٌ﴾</li>
+        <li><strong>بر الوالدين</strong> وشكرهما مع عدم طاعتهما في معصية الله</li>
+        <li><strong>إقامة الصلاة</strong> في أوقاتها بخشوع</li>
+        <li><strong>الأمر بالمعروف والنهي عن المنكر</strong> مع الصبر على الأذى</li>
+        <li><strong>عدم التكبر</strong> على الناس وعدم تصعير الخد</li>
+        <li><strong>الاعتدال في المشية</strong> وغض الصوت</li>
+        <li><strong>مراقبة الله:</strong> حتى لو كانت العمل بحجم الخردل في صخرة فالله يأتي به</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 2 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">2</span> وضّح الفرق بين الغزوة والسرية والمعركة مع مثال لكلٍّ منها.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>الغزوة:</strong> حرب يقودها النبي ﷺ بنفسه – مثال: غزوة أُحُد وتبوك وحنين</li>
+        <li><strong>السرية:</strong> حرب يُرسلها النبي ﷺ دون أن يقودها – مثال: سرية مؤتة</li>
+        <li><strong>المعركة:</strong> الاشتباك المسلح الفعلي الذي يجري داخل الغزوة أو السرية – مثال: معركة الرماة في أُحُد</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 3 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">3</span> ما الدروس المستفادة من غزوة أُحُد؟ اذكر ثلاثة دروس مع التعليل.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>طاعة القائد:</strong> مخالفة الرماة لأوامر النبي ﷺ كانت السبب المباشر للهزيمة – النصر مرتبط بطاعة القيادة</li>
+        <li><strong>خطورة إيثار الدنيا:</strong> ترك الرماة مواقعهم طمعاً في الغنائم – الدنيا لا تستحق التضحية بالنصر والمبدأ</li>
+        <li><strong>الأخذ بالأسباب:</strong> لا بد من الإعداد المادي والمعنوي معاً مع التوكل على الله</li>
+        <li><strong>طاعة الرسول:</strong> ﴿وما آتاكم الرسول فخذوه وما نهاكم عنه فانتهوا﴾</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 4 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">4</span> اشرح مراتب إنكار المنكر الثلاث مع بيان ضوابط التغيير باليد.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>باليد:</strong> أعلى المراتب – لولي الأمر والقادر شرعاً فقط – ليست حقاً مفتوحاً لكل فرد لأن ذلك يُفضي إلى الفوضى</li>
+        <li><strong>باللسان:</strong> النصح والبيان والحجة – متاح للجميع بضوابط الحكمة والرفق</li>
+        <li><strong>بالقلب:</strong> كره المنكر قلباً – أدنى مراتب الإيمان ولا يسقط عن أحد</li>
+        <li><strong>الضابط الجوهري:</strong> التغيير باليد من غير المخوَّلين أدى في التاريخ إلى التطرف والإرهاب وإساءة صورة الإسلام</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 5 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">5</span> ما المقصود بالسنن الكونية؟ واذكر ثلاثاً منها مع الاستشهاد بالقرآن.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>المقصود:</strong> قوانين إلهية ثابتة تسري على البشر جميعاً لا تتبدل ولا تتغير بمرور الزمن</li>
+        <li><strong>سنة النصر:</strong> النصر مرتبط بالإيمان والإعداد – ﴿إن تنصروا الله ينصركم﴾</li>
+        <li><strong>سنة الاستبدال:</strong> الظلم يؤدي لزوال الأمم – ﴿وإن تتولوا يستبدل قوماً غيركم﴾</li>
+        <li><strong>سنة الابتلاء:</strong> الله يختبر المؤمنين بالخير والشر – ﴿ونبلوكم بالشر والخير فتنةً﴾</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 6 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">6</span> ما الفرق بين الملائكة والجن من حيث الخلق والطاعة؟ واذكر دليلاً.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>الملائكة:</strong> خُلقوا من نور – لا يعصون الله ما أمرهم ويفعلون ما يُؤمرون ﴿لَّا يَعۡصُونَ ٱللَّهَ مَآ أَمَرَهُمۡ﴾</li>
+        <li><strong>الجن:</strong> خُلقوا من نار – منهم المؤمن ومنهم الكافر ﴿وأنا منا المسلمون ومنا القاسطون﴾</li>
+        <li><strong>إبليس:</strong> من الجن وليس من الملائكة – ولهذا عصى الأمر بالسجود لآدم ﴿كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦ﴾</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 7 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">7</span> اشرح جوهر الإيمان وأركانه، وكيف يؤثر الإيمان على سلوك المسلم.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>التعريف:</strong> الإيمان = تصديق بالقلب + إقرار باللسان + عمل بالجوارح</li>
+        <li><strong>يزيد وينقص:</strong> يزيد بالطاعة والذكر وتلاوة القرآن، وينقص بالمعصية والغفلة</li>
+        <li><strong>أثره على السلوك:</strong> يجعل المؤمن صادقاً في معاملاته، أميناً في عمله، راضياً بقضاء الله، محسناً للناس من حوله</li>
+        <li><strong>الأركان الستة:</strong> الله – الملائكة – الكتب – الرسل – اليوم الآخر – القدر خيره وشره</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 8 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">8</span> ما المقصود بالتسامح في الإسلام؟ وكيف تعامل الإسلام مع غير المسلمين في دولة الإسلام؟</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>التسامح:</strong> ليس قبول الباطل، بل حسن التعامل مع المخالف وصون حقوقه مع الثبات على الحق</li>
+        <li><strong>حق الحرية الدينية:</strong> ﴿لا إكراه في الدين﴾ – لا يُجبَر أحد على الإسلام</li>
+        <li><strong>حماية دور العبادة:</strong> ضمن الإسلام لغير المسلمين حق العبادة وصون كنائسهم وبيَعهم</li>
+        <li><strong>الحقوق المدنية:</strong> لهم ما للمسلمين وعليهم ما عليهم في إطار الحقوق المدنية</li>
+        <li><strong>بر الوالدين غير المسلمين:</strong> أجاز الإسلام للمسلم الإحسان إليهم كما في قصة سعد بن أبي وقاص</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 9 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">9</span> تحدث عن شخصية الإمام البخاري: نشأته وعلمه ومنهجه في صحيحه.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>اسمه ونسبه:</strong> محمد بن إسماعيل البخاري – وُلد في بخارى 194هـ</li>
+        <li><strong>نشأته:</strong> نشأ يتيماً، فقد بصره في صغره ثم رده الله له بدعاء أمه – حفظ القرآن في سن مبكرة</li>
+        <li><strong>رحلاته العلمية:</strong> طاف البلاد وسمع من أكثر من ألف شيخ</li>
+        <li><strong>منهجه:</strong> اشترط ثبوت اللقاء الفعلي بين الراوي وشيخه، وتوثيق سلسلة السند كاملة</li>
+        <li><strong>صحيحه:</strong> استغرق تأليفه 16 عاماً – يُعد أصح كتاب بعد القرآن – يضم نحو 4000 حديث بدون مكررات</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 10 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">10</span> ما حكمة الابتلاء في الإسلام؟ وما الفرق بين الابتلاء بالنعمة والابتلاء بالمصيبة؟</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>حكمة الابتلاء:</strong> تمييز الصادق من المنافق – تكفير الذنوب – رفع الدرجات – تعليم الصبر والتوكل</li>
+        <li><strong>الابتلاء بالنعمة:</strong> اختبار للشكر وحسن التصرف في المال والصحة والنفوذ</li>
+        <li><strong>الابتلاء بالمصيبة:</strong> اختبار للصبر والرضا وعدم اليأس من رحمة الله</li>
+        <li><strong>الجزاء:</strong> ﴿إنما يُوفَّى الصابرون أجرهم بغير حساب﴾ – أعظم جزاء للصابر</li>
+        <li><strong>الرد الصحيح:</strong> «إنا لله وإنا إليه راجعون» ثم الصبر والعمل</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 11 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">11</span> ما الدروس المستفادة من غزوة تبوك؟ اذكر ثلاثة مع التفصيل.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>المعلومات سلاح:</strong> عرف المسلمون نية الروم وعدد جيشهم وتوقيت تحركهم – الاستخبارات الدقيقة ركيزة النصر</li>
+        <li><strong>الشورى في الحرب:</strong> قبِل النبي ﷺ ثلاث مشورات من أبي بكر وعمر في أصعب الظروف – الشورى لا تتوقف</li>
+        <li><strong>التدريب على الشدة:</strong> الخروج في حر الصيف وقلة الزاد والماء هو تدريب عنيف لا يتحمله إلا الأقوياء</li>
+        <li><strong>الثبات رغم الصعاب:</strong> خرج المؤمنون الصادقون دون تردد بينما تخلّف المنافقون بأعذار واهية</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Essay 12 -->
+  <div class="essay-q">
+    <div class="essay-q-text"><span class="tf-q-num">12</span> ما فضل الصلاة؟ واذكر آثارها الروحية والاجتماعية مع الدليل.</div>
+    <button class="essay-hint-btn" onclick="toggleEssay(this)">📖 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <h4>✅ الإجابة النموذجية:</h4>
+      <ul>
+        <li><strong>عماد الدين:</strong> «الصلاة عماد الدين، من أقامها فقد أقام الدين، ومن تركها فقد هدم الدين»</li>
+        <li><strong>أول ما يُحاسَب عليه:</strong> «أول ما يُحاسَب عليه العبد يوم القيامة الصلاة»</li>
+        <li><strong>الأثر الروحي:</strong> تُغذي الروح وتُطهر النفس وتُذكِّر بالله خمس مرات يومياً</li>
+        <li><strong>الأثر الاجتماعي:</strong> ﴿إن الصلاة تنهى عن الفحشاء والمنكر﴾ – تبني مجتمعاً نظيفاً بعيداً عن الفساد الأخلاقي</li>
+        <li><strong>فُرضت:</strong> في ليلة الإسراء والمعراج مباشرة من الله دون وسيط</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SCORE
+════════════════════════════════════════════════ -->
+<section id="score" class="section">
+  <div class="unit-header" style="background: linear-gradient(135deg, #1a3a35, var(--teal));">
+    <div class="unit-icon">🏆</div>
+    <div>
+      <h2>نتيجتك الإجمالية</h2>
+      <p>صح/غلط + اختياري فقط – الأسئلة المقالية لا تُحتسب تلقائياً</p>
+    </div>
+  </div>
+
+  <div class="score-section">
+    <h3>📊 نتيجة الأسئلة الموضوعية</h3>
+    <div class="score-display" id="score-display">–<span>/80</span></div>
+    <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+    <p class="score-msg" id="score-msg">اضغط «احسب نتيجتي» لمعرفة درجتك</p>
+    <button class="calc-btn" onclick="calcScore()">🧮 احسب نتيجتي</button>
+    <button class="reset-btn" onclick="resetAll()">🔄 إعادة المحاولة</button>
+  </div>
+
+  <div style="background:white; border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-top:20px;">
+    <h3 style="font-size:16px; color:var(--teal); margin-bottom:14px;">📋 توزيع الأسئلة</h3>
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+      <tr style="background:var(--teal-pale);">
+        <th style="padding:10px; text-align:right; border:1px solid var(--border);">النوع</th>
+        <th style="padding:10px; text-align:center; border:1px solid var(--border);">و١</th>
+        <th style="padding:10px; text-align:center; border:1px solid var(--border);">و٢</th>
+        <th style="padding:10px; text-align:center; border:1px solid var(--border);">و٣</th>
+        <th style="padding:10px; text-align:center; border:1px solid var(--border);">المجموع</th>
+      </tr>
+      <tr>
+        <td style="padding:10px; border:1px solid var(--border);">✅ صح وغلط</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">14</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">13</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">13</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border); font-weight:700;">40</td>
+      </tr>
+      <tr style="background:var(--teal-pale);">
+        <td style="padding:10px; border:1px solid var(--border);">🔘 اختياري</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">13</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">14</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);">13</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border); font-weight:700;">40</td>
+      </tr>
+      <tr>
+        <td style="padding:10px; border:1px solid var(--border);">📝 مقالي</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);" colspan="3">موزعة على الوحدات الثلاث</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border); font-weight:700;">12</td>
+      </tr>
+      <tr style="background:var(--teal); color:white;">
+        <td style="padding:10px; border:1px solid var(--border); font-weight:700;">الإجمالي</td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border);" colspan="3"></td>
+        <td style="padding:10px; text-align:center; border:1px solid var(--border); font-weight:900;">92 سؤال</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<script>
+// ────────── NAVIGATION ──────────
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ────────── SCORE TRACKING ──────────
+const tfAnswers  = {};
+const mcqAnswers = {};
+
+const tfData = {
+  // Unit 1
+  'tf-u1-1':{ans:false, exp:'❌ غلط – سورة لقمان سورة <strong>مكية</strong> نزلت في مكة غير آيتين.'},
+  'tf-u1-2':{ans:true,  exp:'✅ صح – وصف الله سورة لقمان بذلك في أولها ﴿سورةٌ أَنزَلۡنَٰهَا وَفَرَضۡنَٰهَا﴾.'},
+  'tf-u1-3':{ans:false, exp:'❌ غلط – «لهو الحديث» يشمل كل ما يُلهي عن طاعة الله، وليس الغناء وحده.'},
+  'tf-u1-4':{ans:true,  exp:'✅ صح – ﴿يَٰبُنَيَّ لَا تُشۡرِكۡ بِٱللَّهِۖ إِنَّ ٱلشِّرۡكَ لَظُلۡمٌ عَظِيمٌ﴾.'},
+  'tf-u1-5':{ans:false, exp:'❌ غلط – لا طاعة لمخلوق في معصية الخالق مهما كانت درجته، لكن تستمر صحبتهما بالمعروف.'},
+  'tf-u1-6':{ans:true,  exp:'✅ صح – تُشير الآية إلى إحاطة علم الله الكامل بكل عمل مهما صغر.'},
+  'tf-u1-7':{ans:false, exp:'❌ غلط – الدعوة واجب على كل مسلم بحسب استطاعته، ﴿وَلۡتَكُن مِّنكُمۡ أُمَّةٌ يَدۡعُونَ إِلَى ٱلۡخَيۡرِ﴾.'},
+  'tf-u1-8':{ans:true,  exp:'✅ صح – هذا نص حديث أبي سعيد الخدري الصحيح.'},
+  'tf-u1-9':{ans:false, exp:'❌ غلط – التغيير باليد لولي الأمر والقادر شرعاً فقط، وإلا أفضى إلى الفوضى والتطرف.'},
+  'tf-u1-10':{ans:true, exp:'✅ صح – ترك الرماة مواقعهم طمعاً في الغنائم مخالفةً لأمر النبي ﷺ.'},
+  'tf-u1-11':{ans:true, exp:'✅ صح – كانوا 12 ألفاً وقالوا «لن نُغلب من قِلَّة» فهُزموا في البداية.'},
+  'tf-u1-12':{ans:true, exp:'✅ صح – سُميت بذلك لشدة الحر وقلة الزاد والماء وبُعد المسافة إلى الشام.'},
+  'tf-u1-13':{ans:false,exp:'❌ غلط – هذا تعريف السرية. أما الغزوة فهي التي يقودها النبي ﷺ بنفسه.'},
+  'tf-u1-14':{ans:true, exp:'✅ صح – قبِل ﷺ مشورة أبي بكر في الدعاء، وعمر في نحر الإبل، وعمر في العودة.'},
+  // Unit 2
+  'tf-u2-1':{ans:true,  exp:'✅ صح – السنن الكونية قوانين ربانية ثابتة ﴿فَلَن تَجِدَ لِسُنَّتِ ٱللَّهِ تَبۡدِيلٗا﴾.'},
+  'tf-u2-2':{ans:false, exp:'❌ غلط – النصر مرتبط بالإيمان والإعداد والأخذ بالأسباب، ليس مضموناً بلا شروط.'},
+  'tf-u2-3':{ans:true,  exp:'✅ صح – سنة الاستبدال: الظلم يُزيل الأمم ﴿وَإِن تَتَوَلَّوۡاْ يَسۡتَبۡدِلۡ قَوۡمًا غَيۡرَكُمۡ﴾.'},
+  'tf-u2-4':{ans:true,  exp:'✅ صح – ﴿إِنَّ ٱلصَّلَوٰةَ تَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ﴾ (العنكبوت: 45).'},
+  'tf-u2-5':{ans:false, exp:'❌ غلط – الملائكة خُلقوا من نور، والجن من نار، والإنسان من طين.'},
+  'tf-u2-6':{ans:true,  exp:'✅ صح – ﴿لَّا يَعۡصُونَ ٱللَّهَ مَآ أَمَرَهُمۡ وَيَفۡعَلُونَ مَا يُؤۡمَرُونَ﴾.'},
+  'tf-u2-7':{ans:true,  exp:'✅ صح – الإيمان بالملائكة الركن الثاني من أركان الإيمان الستة.'},
+  'tf-u2-8':{ans:false, exp:'❌ غلط – جوهر الإيمان يشمل التصديق القلبي + الإقرار باللسان + العمل بالجوارح.'},
+  'tf-u2-9':{ans:true,  exp:'✅ صح – الإيمان يزيد ﴿لِيَزۡدَادُوٓاْ إِيمَٰنٗا مَّعَ إِيمَٰنِهِمۡ﴾ وينقص بالمعصية.'},
+  'tf-u2-10':{ans:true, exp:'✅ صح – ﴿وَمِنۡ ءَايَٰتِهِۦ خَلۡقُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَٱخۡتِلَٰفُ أَلۡسِنَتِكُمۡ وَأَلۡوَٰنِكُمۡ﴾.'},
+  'tf-u2-11':{ans:false,exp:'❌ غلط – الصلاة تحتاج لحضور القلب والخشوع، وإلا نقص أجرها أو ضاع بعضه.'},
+  'tf-u2-12':{ans:true, exp:'✅ صح – ﴿يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ...إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡ﴾.'},
+  'tf-u2-13':{ans:true, exp:'✅ صح – ﴿كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦ﴾ (الكهف: 50).'},
+  // Unit 3
+  'tf-u3-1':{ans:false, exp:'❌ غلط – الابتلاء يكون بالخير والشر معاً، وليس عقوبة بالضرورة ﴿وَنَبۡلُوكُم بِٱلشَّرِّ وَٱلۡخَيۡرِ فِتۡنَةٗ﴾.'},
+  'tf-u3-2':{ans:true,  exp:'✅ صح – الصبر يُكفِّر الذنوب ويرفع الدرجات ويورث الأجر العظيم.'},
+  'tf-u3-3':{ans:false, exp:'❌ غلط – التسامح لا يعني قبول الباطل، بل حسن المعاملة مع الثبات على الحق.'},
+  'tf-u3-4':{ans:true,  exp:'✅ صح – أجاز الإسلام بر الوالدين غير المسلمين والإحسان إليهم ما لم يأمرا بمعصية.'},
+  'tf-u3-5':{ans:false, exp:'❌ غلط – وُلد الإمام البخاري في مدينة بخارى بأوزبكستان.'},
+  'tf-u3-6':{ans:true,  exp:'✅ صح – يُجمع العلماء على أن صحيح البخاري أصح كتاب بعد كتاب الله تعالى.'},
+  'tf-u3-7':{ans:true,  exp:'✅ صح – استغرق تأليفه ستة عشر عاماً من التحقق والانتقاء الدقيق.'},
+  'tf-u3-8':{ans:true,  exp:'✅ صح – وهذا أشد شروط البخاري دقةً ويُميز منهجه عن غيره من المحدثين.'},
+  'tf-u3-9':{ans:false, exp:'❌ غلط – ﴿لَآ إِكۡرَاهَ فِي ٱلدِّينِۖ﴾ – الإسلام لا يُجبر أحداً على اعتناقه أبداً.'},
+  'tf-u3-10':{ans:true, exp:'✅ صح – ضمن الإسلام لأهل الذمة حرية العبادة وحماية دور عبادتهم.'},
+  'tf-u3-11':{ans:true, exp:'✅ صح – ﴿إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجۡرَهُم بِغَيۡرِ حِسَابٍ﴾ (الزمر: 10).'},
+  'tf-u3-12':{ans:true, exp:'✅ صح – فقد بصره صغيراً فدعت أمه الله فرده إليه، وهذا من أعظم شواهد توكله على الله.'},
+  'tf-u3-13':{ans:false,exp:'❌ غلط – الابتلاء بالنعمة اختبار حقيقي للشكر وحسن التصرف ﴿وَنَبۡلُوكُم بِٱلشَّرِّ وَٱلۡخَيۡرِ فِتۡنَةٗ﴾.'},
+};
+
+const mcqData = {
+  // Unit 1
+  'mcq-u1-1':{ans:1, exp:'سورة لقمان مكية نزلت في مكة غير آيتين هما الآيتان 27 و28.'},
+  'mcq-u1-2':{ans:2, exp:'أول وصية: عدم الشرك ﴿لا تشرك بالله إن الشرك لظلم عظيم﴾.'},
+  'mcq-u1-3':{ans:1, exp:'الاعتدال في الصوت أدب إسلامي رفيع.'},
+  'mcq-u1-4':{ans:1, exp:'﴿إن أنكر الأصوات لصوت الحمير﴾ – ولذلك نُهينا عن رفع الصوت.'},
+  'mcq-u1-5':{ans:2, exp:'التغيير باليد أعلى المراتب لكنه لولي الأمر والقادر شرعاً فقط.'},
+  'mcq-u1-6':{ans:1, exp:'السرية: حرب يُرسلها النبي ﷺ دون أن يقودها بنفسه.'},
+  'mcq-u1-7':{ans:1, exp:'ترك الرماة مواقعهم مخالفةً لأمر النبي ﷺ هو السبب المباشر للهزيمة.'},
+  'mcq-u1-8':{ans:2, exp:'كان عدد المسلمين في حنين 12000 مقاتل.'},
+  'mcq-u1-9':{ans:2, exp:'خرج النبي ﷺ في تبوك بثلاثين ألفاً من المسلمين.'},
+  'mcq-u1-10':{ans:3,exp:'غزوة تبوك وقعت في السنة التاسعة من الهجرة.'},
+  'mcq-u1-11':{ans:1,exp:'الكثرة في حنين لم تنفع – درس «العبرة بالإيمان لا بالكثرة».'},
+  'mcq-u1-12':{ans:0,exp:'«أمك ثم أمك ثم أمك ثم أبوك» – رواه البخاري ومسلم.'},
+  'mcq-u1-13':{ans:1,exp:'الشورى مبدأ إسلامي أصيل مارسه ﷺ حتى في أصعب ظروف الحرب.'},
+  // Unit 2
+  'mcq-u2-1':{ans:1, exp:'سنة الاستبدال: الله يُهلك الظالمين ويأتي بغيرهم.'},
+  'mcq-u2-2':{ans:2, exp:'«خُلقت الملائكة من نور» – رواه مسلم.'},
+  'mcq-u2-3':{ans:1, exp:'جبريل عليه السلام الموكَّل بالوحي والرسالة.'},
+  'mcq-u2-4':{ans:1, exp:'﴿إِنَّ ٱلصَّلَوٰةَ تَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ﴾ – العنكبوت 45.'},
+  'mcq-u2-5':{ans:1, exp:'القدر خيره وشره الركن السادس من أركان الإيمان.'},
+  'mcq-u2-6':{ans:0, exp:'النصر مرتبط بالأسباب: إعداد + إيمان + توكل.'},
+  'mcq-u2-7':{ans:0, exp:'جوهر الإيمان: تصديق قلبي + إقرار لساني + عمل بالجوارح.'},
+  'mcq-u2-8':{ans:2, exp:'ميكائيل عليه السلام الموكَّل بالأرزاق والمطر.'},
+  'mcq-u2-9':{ans:1, exp:'﴿وَمِنۡ ءَايَٰتِهِۦ خَلۡقُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَٱخۡتِلَٰفُ أَلۡسِنَتِكُمۡ وَأَلۡوَٰنِكُمۡ﴾.'},
+  'mcq-u2-10':{ans:1,exp:'«الصلاة عماد الدين» وأول ما يُحاسَب عليه العبد يوم القيامة.'},
+  'mcq-u2-11':{ans:0,exp:'سنة الإمهال: الله يُمهل العصاة ولا يُهملهم – يأخذ أخذ عزيز مقتدر.'},
+  'mcq-u2-12':{ans:2,exp:'إسرافيل عليه السلام الموكَّل بالنفخ في الصور يوم القيامة.'},
+  'mcq-u2-13':{ans:2,exp:'فُرضت الصلاة في ليلة الإسراء والمعراج خمسين ثم خُففت إلى خمس.'},
+  'mcq-u2-14':{ans:2,exp:'ملَك الموت (عزرائيل) هو الموكَّل بقبض الأرواح.'},
+  // Unit 3
+  'mcq-u3-1':{ans:2, exp:'الابتلاء بالخير والشر ﴿وَنَبۡلُوكُم بِٱلشَّرِّ وَٱلۡخَيۡرِ فِتۡنَةٗ﴾.'},
+  'mcq-u3-2':{ans:1, exp:'﴿إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجۡرَهُم بِغَيۡرِ حِسَابٍ﴾.'},
+  'mcq-u3-3':{ans:2, exp:'وُلد الإمام البخاري في مدينة بخارى (أوزبكستان حالياً) عام 194هـ.'},
+  'mcq-u3-4':{ans:2, exp:'استغرق تأليف صحيح البخاري 16 عاماً.'},
+  'mcq-u3-5':{ans:1, exp:'اشترط البخاري ثبوت اللقاء الفعلي بين الراوي وشيخه – وهو أشد شرط في المحدثين.'},
+  'mcq-u3-6':{ans:1, exp:'التسامح = حسن التعامل وصون الحقوق مع الثبات على الحق الإسلامي.'},
+  'mcq-u3-7':{ans:1, exp:'فقدان البصر والشفاء منه دليل على إيمانه وتوكله على الله.'},
+  'mcq-u3-8':{ans:2, exp:'الآية في سورة الزمر الآية 10.'},
+  'mcq-u3-9':{ans:2, exp:'ضمن الإسلام الحرية الدينية والحقوق المدنية وحماية دور العبادة لغير المسلمين.'},
+  'mcq-u3-10':{ans:1,exp:'ثبوت اللقاء الفعلي أشد شروط البخاري وأكثرها تميزاً.'},
+  'mcq-u3-11':{ans:1,exp:'﴿لَآ إِكۡرَاهَ فِي ٱلدِّينِۖ﴾ – الإسلام لا يُكرِه أحداً على الدخول فيه.'},
+  'mcq-u3-12':{ans:1,exp:'أحاديث الصحيح بلا مكررات نحو 4000 حديث.'},
+  'mcq-u3-13':{ans:1,exp:'الابتلاء بالنعمة اختبار للشكر وحسن التصرف فيها.'},
+};
+
+// ────────── TF ANSWER HANDLER ──────────
+function tfAnswer(btn, qid, isTrue) {
+  if (tfAnswers[qid] !== undefined) return;
+  const data = tfData[qid];
+  const userCorrect = (isTrue === data.ans);
+  tfAnswers[qid] = userCorrect;
+
+  const opts = btn.closest('.tf-options').querySelectorAll('.tf-btn');
+  opts.forEach(o => o.disabled = true);
+
+  if (isTrue) {
+    btn.classList.add(userCorrect ? 'selected-true' : 'selected-false');
+    if (!userCorrect) opts[1].classList.add('selected-false');
+  } else {
+    btn.classList.add(userCorrect ? 'selected-false' : 'selected-true');
+    if (!userCorrect) opts[0].classList.add('selected-true');
+  }
+  // highlight correct answer
+  if (!userCorrect) {
+    if (data.ans) opts[0].classList.add('selected-true');
+    else opts[1].classList.add('selected-false');
+  }
+
+  const fb = document.getElementById('fb-' + qid);
+  fb.innerHTML = (userCorrect ? '✅ ' : '❌ ') + data.exp;
+  fb.className = 'tf-feedback show ' + (userCorrect ? 'correct' : 'wrong');
+}
+
+// ────────── MCQ ANSWER HANDLER ──────────
+function mcqAnswer(btn, qid, isCorrect) {
+  if (mcqAnswers[qid] !== undefined) return;
+  mcqAnswers[qid] = isCorrect;
+
+  btn.closest('.mcq-options').querySelectorAll('.mcq-opt').forEach((o,i) => {
+    o.disabled = true;
+    if (mcqData[qid].ans === i) o.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+
+  const fb = document.getElementById('fb-' + qid);
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + mcqData[qid].exp;
+  fb.className = 'mcq-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+}
+
+// ────────── ESSAY TOGGLE ──────────
+function toggleEssay(btn) {
+  const ans = btn.nextElementSibling;
+  if (ans.classList.contains('show')) {
+    ans.classList.remove('show');
+    btn.textContent = '📖 عرض الإجابة النموذجية';
+  } else {
+    ans.classList.add('show');
+    btn.textContent = '🔒 إخفاء الإجابة';
+  }
+}
+
+// ────────── CALC SCORE ──────────
+function calcScore() {
+  const tfTotal  = Object.values(tfAnswers).filter(Boolean).length;
+  const mcqTotal = Object.values(mcqAnswers).filter(Boolean).length;
+  const total = tfTotal + mcqTotal;
+  const max = 80;
+  const pct = Math.round((total / max) * 100);
+
+  document.getElementById('score-display').innerHTML = total + '<span>/' + max + '</span>';
+  document.getElementById('score-fill').style.width = pct + '%';
+
+  const msgs = [
+    [90, '🌟 ممتاز جداً! أنت مسيطر على الوحدات الثلاث – الامتحان هيبقى سهل!'],
+    [75, '🎉 رائع! مستوى عالٍ جداً، راجع النقاط اللي غلطت فيها وستكون كاملاً.'],
+    [60, '👍 كويس! راجع الدروس مرة ثانية وركز على نقاط ضعفك.'],
+    [0,  '📖 مش بأس! راجع الوحدات من الأول وعود للاختبار، أنت قادر!'],
+  ];
+  document.getElementById('score-msg').textContent =
+    (pct + '% – ') + msgs.find(([m]) => pct >= m)[1];
+
+  document.getElementById('score').scrollIntoView({behavior:'smooth'});
+}
+
+// ────────── RESET ──────────
+function resetAll() {
+  if (!confirm('سيتم مسح كل إجاباتك. هل أنت متأكد؟')) return;
+  // clear state
+  Object.keys(tfAnswers).forEach(k => delete tfAnswers[k]);
+  Object.keys(mcqAnswers).forEach(k => delete mcqAnswers[k]);
+  // reset UI
+  document.querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.className = b.classList.contains('true-btn') ? 'tf-btn true-btn' : 'tf-btn false-btn'; });
+  document.querySelectorAll('.tf-feedback').forEach(f => f.className = 'tf-feedback');
+  document.querySelectorAll('.mcq-opt').forEach(b => { b.disabled = false; b.className = 'mcq-opt'; });
+  document.querySelectorAll('.mcq-feedback').forEach(f => f.className = 'mcq-feedback');
+  document.getElementById('score-display').innerHTML = '–<span>/80</span>';
+  document.getElementById('score-fill').style.width = '0%';
+  document.getElementById('score-msg').textContent = 'اضغط «احسب نتيجتي» لمعرفة درجتك';
+}
+</script>
+</body>
+</html>
